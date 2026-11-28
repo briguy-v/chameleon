@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Production builds and caches
+dist/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.clasprc.json
+.clasp.json
+credentials.json
+client_secret*.json
+
+# Google Apps Script deployment
+.gas-deploy/
+.gas-backup/
+
+# Testing
+coverage/
+playwright-report/
+test-results/
+e2e-failures/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.bak
+*.local

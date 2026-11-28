@@ -1,0 +1,176 @@
+
+> chameleon-game@1.0.0 test
+> node --test tests/engine.test.mjs tests/google.test.mjs && node scripts/test-session.mjs && node scripts/test-flows.mjs
+
+TAP version 13
+# Subtest: settings min/max, auth, pure engine, secret role views
+ok 1 - settings min/max, auth, pure engine, secret role views
+  ---
+  duration_ms: 3.442737
+  type: 'test'
+  ...
+# Subtest: tie retries, no points on ties, subsequent decisive correct vote
+ok 2 - tie retries, no points on ties, subsequent decisive correct vote
+  ---
+  duration_ms: 2.182975
+  type: 'test'
+  ...
+# Subtest: multiple chameleons, exclusion, elimination, survival points and correct guess
+ok 3 - multiple chameleons, exclusion, elimination, survival points and correct guess
+  ---
+  duration_ms: 0.868672
+  type: 'test'
+  ...
+# Subtest: zero chameleons, wrong elimination, no one, kick and rejoin
+ok 4 - zero chameleons, wrong elimination, no one, kick and rejoin
+  ---
+  duration_ms: 0.640773
+  type: 'test'
+  ...
+# Subtest: wrongly accused player is eliminated, later no-one ends round
+ok 5 - wrongly accused player is eliminated, later no-one ends round
+  ---
+  duration_ms: 1.618305
+  type: 'test'
+  ...
+# Subtest: host can skip absent player after a failover; skipped votes score nothing
+ok 6 - host can skip absent player after a failover; skipped votes score nothing
+  ---
+  duration_ms: 0.541515
+  type: 'test'
+  ...
+# Subtest: tie after an elimination preserves previous eliminations and points
+ok 7 - tie after an elimination preserves previous eliminations and points
+  ---
+  duration_ms: 0.449067
+  type: 'test'
+  ...
+# Subtest: Apps Script transport: authenticated receipts, retry idempotency, legacy state, scoring contract
+ok 8 - Apps Script transport: authenticated receipts, retry idempotency, legacy state, scoring contract
+  ---
+  duration_ms: 9.025586
+  type: 'test'
+  ...
+# Subtest: legacy property format migrates without losing scores
+ok 9 - legacy property format migrates without losing scores
+  ---
+  duration_ms: 1.057912
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 68.158624
+TAP version 13
+# Subtest: join, action retry, simultaneous voting, replicated recovery and old-host rejoin
+ok 1 - join, action retry, simultaneous voting, replicated recovery and old-host rejoin
+  ---
+  duration_ms: 925.816357
+  type: 'test'
+  ...
+# Subtest: two-player room pauses instead of electing a competing host; returns after reconnect
+ok 2 - two-player room pauses instead of electing a competing host; returns after reconnect
+  ---
+  duration_ms: 1079.970012
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2057.292635
+TAP version 13
+# Subtest: google: step-by-step gameplay (mock Google platform + browser APIs)
+ok 1 - google: step-by-step gameplay (mock Google platform + browser APIs)
+  ---
+  duration_ms: 87.407996
+  type: 'test'
+  ...
+# 01 create/join, synchronized roster and host
+# 02 guest host command rejected
+# 03 settings and points sync
+# 04 start, lost response/retry, private roles and options
+# 05 premature reveal and self-vote rejected
+# 06 simultaneous votes and required guess
+# 07 tied ballot: zero eliminations and zero points
+# 08 repeat ballot, abstention, reveal and matching totals
+# 09 new round and guest reconnect
+# 10 excluded Chameleon vote, correct guess and custom score calculation
+# 11 restart resets round and scores
+# 12 host reconnect with one authority
+# 13 kick removes guest view
+# 14 custom endpoint and URL validation
+# Subtest: peerjs: step-by-step gameplay (actual wire adapter + simulated external APIs)
+ok 2 - peerjs: step-by-step gameplay (actual wire adapter + simulated external APIs)
+  ---
+  duration_ms: 16261.218166
+  type: 'test'
+  ...
+# 01 create/join, synchronized roster and host
+# 02 guest host command rejected
+# 03 settings and points sync
+# 04 start, lost response/retry, private roles and options
+# 05 premature reveal and self-vote rejected
+# 06 simultaneous votes and required guess
+# 07 tied ballot: zero eliminations and zero points
+# 08 repeat ballot, abstention, reveal and matching totals
+# 09 new round and guest reconnect
+# 10 excluded Chameleon vote, correct guess and custom score calculation
+# 11 restart resets round and scores
+# 12 host reconnect with one authority
+# 13 kick removes guest view
+# Subtest: trystero: step-by-step gameplay (actual wire adapter + simulated external APIs)
+ok 3 - trystero: step-by-step gameplay (actual wire adapter + simulated external APIs)
+  ---
+  duration_ms: 1724.212226
+  type: 'test'
+  ...
+# 01 create/join, synchronized roster and host
+# 02 guest host command rejected
+# 03 settings and points sync
+# 04 start, lost response/retry, private roles and options
+# 05 premature reveal and self-vote rejected
+# 06 simultaneous votes and required guess
+# 07 tied ballot: zero eliminations and zero points
+# 08 repeat ballot, abstention, reveal and matching totals
+# 09 new round and guest reconnect
+# 10 excluded Chameleon vote, correct guess and custom score calculation
+# 11 restart resets round and scores
+# 12 host reconnect with one authority
+# 13 kick removes guest view
+# Subtest: peerjs: actual wire adapter with fake external APIs
+ok 4 - peerjs: actual wire adapter with fake external APIs
+  ---
+  duration_ms: 15023.8449
+  type: 'test'
+  ...
+# Discovery and bidirectional peer connection
+# Bidirectional messages and large snapshot integrity
+# Disconnect, peer rediscovery and resumed message delivery
+# Subtest: trystero: actual wire adapter with fake external APIs
+ok 5 - trystero: actual wire adapter with fake external APIs
+  ---
+  duration_ms: 102.310211
+  type: 'test'
+  ...
+# Discovery and bidirectional peer connection
+# Bidirectional messages and large snapshot integrity
+# Disconnect, peer rediscovery and resumed message delivery
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18146.451983

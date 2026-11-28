@@ -1,0 +1,35 @@
+{
+  "name": "chameleon-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5180",
+    "test": "node --test tests/engine.test.mjs tests/google.test.mjs && node scripts/test-session.mjs && node scripts/test-flows.mjs",
+    "test:browser": "node --test index.test.cjs",
+    "build:google": "node scripts/build-google.mjs",
+    "test:flows": "node scripts/test-flows.mjs",
+    "test:multiplayer": "node --test chameleon-multiplayer.e2e.cjs",
+    "deploy:google": "bash scripts/deploy-google.sh"
+  },
+  "dependencies": {
+    "peerjs": "1.5.5",
+    "qrcode": "1.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "trystero": "0.27.0"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1",
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.1.12",
+    "@types/react-dom": "19.1.9",
+    "@vitejs/plugin-react": "4.7.0",
+    "playwright": "^1.65.1",
+    "sass": "1.93.2",
+    "typescript": "5.9.3",
+    "vite": "^6.4.6"
+  }
+}

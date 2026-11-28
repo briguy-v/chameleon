@@ -1,0 +1,6 @@
+html { background: #eef2f7; color-scheme: light; }
+body { margin: 0; min-width: 0; font-family: Inter, system-ui, sans-serif; }
+.app-shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.app-shell > div { flex: 1; min-width: 0; }
+.site-footer { padding: 14px 16px max(18px, env(safe-area-inset-bottom)); text-align: center; font-size: 13px; color: #475569; }
+.site-footer a { color: inherit; text-underline-offset: 3px; }
