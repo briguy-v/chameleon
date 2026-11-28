@@ -8,10 +8,10 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0 --port 5180",
     "test": "node --test tests/engine.test.mjs tests/google.test.mjs && node scripts/test-session.mjs && node scripts/test-flows.mjs",
-    "test:browser": "node --test index.test.cjs",
+    "test:browser": "node --test tests/browser/index.test.cjs",
     "build:google": "node scripts/build-google.mjs",
     "test:flows": "node scripts/test-flows.mjs",
-    "test:multiplayer": "node --test chameleon-multiplayer.e2e.cjs",
+    "test:multiplayer": "node --test tests/browser/chameleon-multiplayer.e2e.cjs",
     "deploy:google": "bash scripts/deploy-google.sh"
   },
   "dependencies": {

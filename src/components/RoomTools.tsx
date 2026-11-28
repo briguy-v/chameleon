@@ -1,9 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import QRCode from 'qrcode';
 import {HelpButton} from './Dialogs';
-import {API_URL} from './adapters/google';
-import {MODES,type Session} from './adapters/types';
-import styles from './styles.module.scss';
+import {API_URL} from '../adapters/google';
+import {MODES,type Session} from '../adapters/types';
+import styles from '../styles/styles.module.scss';
 export function inviteUrl(session:Session){const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('room',session.roomId);u.searchParams.set('transport',session.mode);if(session.mode==='google'&&session.googleUrl&&session.googleUrl!==API_URL)u.searchParams.set('google',session.googleUrl);return u.toString();}
 export function RoomTools({session,status,onLeave,phase}:{session:Session;status:string;onLeave:()=>void;phase:string}){
   const [open,setOpen]=useState(false),[qr,setQr]=useState(''),[error,setError]=useState(''),[copied,setCopied]=useState(false);const trigger=useRef<HTMLButtonElement>(null);const dialog=useRef<HTMLDialogElement>(null);const url=inviteUrl(session);

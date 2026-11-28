@@ -8,7 +8,7 @@ const vm=require('node:vm');
 const fs=require('node:fs');
 const path=require('node:path');
 const {createHash,randomUUID}=require('node:crypto');
-const root=process.env.E2E_PROJECT_DIR||__dirname;
+const root=process.env.E2E_PROJECT_DIR||path.resolve(__dirname,'../..');
 const base=process.env.TEST_BASE_URL||'http://127.0.0.1:5180/';
 const liveGoogle=process.env.E2E_GOOGLE_URL;
 const mockGoogle='https://script.google.com/macros/s/E2E_TEST_ONLY/exec';
@@ -19,7 +19,7 @@ function createBackend(){
  const props=new Map(),cache=new Map();let locked=false;
  const storage={getProperty:k=>props.get(k)??null,setProperty(k,v){assert.ok(Buffer.byteLength(v)<9000,'Apps Script property size');props.set(k,v);},setProperties(o){for(const [k,v] of Object.entries(o))this.setProperty(k,v);},deleteProperty:k=>props.delete(k)};
  const context=vm.createContext({PropertiesService:{getScriptProperties:()=>storage},CacheService:{getScriptCache:()=>({get:k=>cache.get(k)??null,put:(k,v)=>cache.set(k,v),remove:k=>cache.delete(k)})},Utilities:{getUuid:randomUUID,DigestAlgorithm:{SHA_256:'sha256'},computeDigest:(a,d)=>createHash(a).update(d).digest(),base64EncodeWebSafe:d=>d.toString('base64url')},LockService:{getScriptLock:()=>({waitLock(){assert.equal(locked,false);locked=true;},hasLock:()=>locked,releaseLock(){locked=false;}})},ContentService:{MimeType:{JAVASCRIPT:'js',TEXT:'text'},createTextOutput:value=>({value,setMimeType(){return this;}})},console:{error(){}}});
- vm.runInContext(fs.readFileSync(path.join(root,'google-apps-script.gs'),'utf8'),context);
+ vm.runInContext(fs.readFileSync(path.join(root,'google-scripts/chameleon.gs'),'utf8'),context);
  return async route=>{const req=route.request(),q=new URL(req.url()).searchParams;let result;if(req.method()==='POST'){result=context.doPost({parameter:Object.fromEntries(new URLSearchParams(req.postData()))});}else{result=context.doGet({parameter:Object.fromEntries(q)});}await route.fulfill({status:200,contentType:req.method()==='GET'?'application/javascript':'text/plain',body:result.value});};
 }
 const button=(p,name)=>p.getByRole('button',{name,exact:true});
@@ -61,5 +61,5 @@ for(const mode of modes)test(`${mode}: two browsers, desktop/mobile, complete ro
    await host.reload();await heading(host,'Players').waitFor();await guest.getByText(/^Alice(?: \(offline\))?$/).first().waitFor();await Promise.any(pages.map(p=>button(p,'Start game').waitFor()));const leaders=await Promise.all(pages.map(p=>button(p,'Start game').count()));assert.equal(leaders[0]+leaders[1],1);await button(leaders[0]?host:guest,'Start game').click();await both(pages,p=>heading(p,'Possible words').waitFor());
   }else{await host.reload();await heading(host,'Players').waitFor();await button(host,'Start game').waitFor();}
   await button(guest,'Exit room').click();await button(guest,'Join game').waitFor();assert.deepEqual(errors,[]);
- }catch(e){fs.mkdirSync(path.join(root,'e2e-failures'),{recursive:true});for(let i=0;i<pages.length;i++){try{await pages[i].screenshot({path:path.join(root,'e2e-failures',`${mode}-${i}.png`),fullPage:true});fs.writeFileSync(path.join(root,'e2e-failures',`${mode}-${i}.txt`),await pages[i].locator('body').innerText());}catch{}}throw e;}finally{await Promise.all(browsers.map(b=>b.close()));}
+ }catch(e){fs.mkdirSync(path.join(root,'reports/e2e-failures'),{recursive:true});for(let i=0;i<pages.length;i++){try{await pages[i].screenshot({path:path.join(root,'reports/e2e-failures',`${mode}-${i}.png`),fullPage:true});fs.writeFileSync(path.join(root,'reports/e2e-failures',`${mode}-${i}.txt`),await pages[i].locator('body').innerText());}catch{}}throw e;}finally{await Promise.all(browsers.map(b=>b.close()));}
 });

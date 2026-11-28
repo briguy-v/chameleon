@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import TOPICS from "./topics.json";
-import styles from "./styles.module.scss";
+import TOPICS from "./data/topics.json";
+import styles from "./styles/styles.module.scss";
 import {createGameTransport} from './adapters';
 import {MODES,parseMode,type GameTransport,type Mode,type Session} from './adapters/types';
-import {RoomTools} from './RoomTools';
-import {HelpButton,Popup,GameSettingsForm} from './Dialogs';
+import {RoomTools} from './components/RoomTools';
+import {HelpButton,Popup,GameSettingsForm} from './components/Dialogs';
 import {API_URL,validGoogleUrl} from './adapters/google';
 
 const NONE = "__NONE__";

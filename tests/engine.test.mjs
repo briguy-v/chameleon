@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {applyAction,viewFor} from '../game/engine.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {applyAction,viewFor} from '../src/game/engine.mjs';
 const room='ROOM';const people=['alice','bob','carl','dana','eve'];
 function make(settings={},n=4){let g=applyAction(null,{action:'create',room,playerId:people[0],token:people[0]+'-token',name:people[0],settings});for(const p of people.slice(1,n))g=applyAction(g,{action:'join',room,playerId:p,token:p+'-token',name:p});return g;}
 function act(g,action,p='alice',extra={}){return applyAction(g,{room,action,token:p+'-token',...extra});}

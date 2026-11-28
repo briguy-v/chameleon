@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
-import styles from './styles.module.scss';
+import styles from '../styles/styles.module.scss';
 
 export function Popup({title,buttonLabel,buttonText,children,dismissText="Done"}:{title:string;buttonLabel?:string;buttonText:string;dismissText?:string;children:ReactNode|((close:()=>void)=>ReactNode)}) {
   const [open,setOpen]=useState(false);

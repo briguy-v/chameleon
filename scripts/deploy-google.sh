@@ -30,6 +30,13 @@ if [ "${#FILES[@]}" -ne 1 ]; then
   exit 1
 fi
 
+# Verify the existing deployment belongs to this project.
+DEPLOYMENTS=$("$CLASP" list-deployments)
+if ! printf '%s\n' "$DEPLOYMENTS" | grep -F -- "$GOOGLE_DEPLOYMENT_ID" >/dev/null; then
+  echo "Deployment ID not found in the selected project. Aborting."
+  exit 1
+fi
+
 # Replace it with your local backend
 cp "$ROOT/google-scripts/chameleon.gs" "${FILES[0]}"
 

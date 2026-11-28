@@ -24,24 +24,24 @@ function settings(base,patch={}){
 }
 function reset(g){Object.assign(g,{phase:'lobby',roundOptions:[],secretWord:null,chameleonIds:[],firstCluePlayerId:null,votes:{},guesses:{},skippedVoterIds:[],skippedGuessIds:[],reveal:null,voteNumber:1,voteHistory:[],voteResult:null,eliminatedPlayerIds:[],caughtChameleonIds:[],roundScores:{}});}
 function migrate(g) {
-    g.settings = settings(DEFAULT_SETTINGS, g.settings || {});
-  
-    if (g.voteNumber == null) g.voteNumber = 1;
-    if (g.skippedVoterIds == null) g.skippedVoterIds = [];
-    if (g.skippedGuessIds == null) g.skippedGuessIds = [];
-    if (g.voteHistory == null) g.voteHistory = [];
-    if (g.voteResult == null) g.voteResult = null;
-    if (g.eliminatedPlayerIds == null) g.eliminatedPlayerIds = [];
-    if (g.caughtChameleonIds == null) g.caughtChameleonIds = [];
-  
-    if (g.roundScores == null) {
-      g.roundScores = Object.fromEntries(
-        g.players.map(p => [p.id, 0])
-      );
-    }
-  
-    return g;
+  g.settings = settings(DEFAULT_SETTINGS, g.settings || {});
+
+  if (g.voteNumber == null) g.voteNumber = 1;
+  if (g.skippedVoterIds == null) g.skippedVoterIds = [];
+  if (g.skippedGuessIds == null) g.skippedGuessIds = [];
+  if (g.voteHistory == null) g.voteHistory = [];
+  if (g.voteResult == null) g.voteResult = null;
+  if (g.eliminatedPlayerIds == null) g.eliminatedPlayerIds = [];
+  if (g.caughtChameleonIds == null) g.caughtChameleonIds = [];
+
+  if (g.roundScores == null) {
+    g.roundScores = Object.fromEntries(
+      g.players.map(p => [p.id, 0])
+    );
   }
+
+  return g;
+}
 function active(g,p){return !g.eliminatedPlayerIds.includes(p.id);}
 function chameleon(g,p){return g.chameleonIds.includes(p.id);}
 function voter(g,p){return active(g,p)&&(g.settings.chameleonVotesCount||!chameleon(g,p));}
