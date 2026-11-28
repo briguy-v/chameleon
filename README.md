@@ -1,6 +1,8 @@
 # Chameleon
 
-A mobile-friendly multiplayer game for friends. Create a room, share a QR code, give clues and vote to find the Chameleon. Supports Google Apps Script, PeerJS and Trystero.
+A simple vibe coded multiplayer game for friends. 
+
+Create a room, share a QR code, give clues and vote to find the Chameleon. Supports Google Apps Script, PeerJS and Trystero.
 
 ## Run locally
 
